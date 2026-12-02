@@ -55,12 +55,17 @@ Generated {TODAY} by Claude Code. Scripts that produced every file are in `_scri
 | `fred/_series_info.csv` | Release name and publish timing per series (see table below) | compiled by hand | - |
 | `cot/gold_cot_disaggregated.csv` | CFTC Disaggregated Futures-Only, GOLD - COMMODITY EXCHANGE INC.: open interest, producer L/S, managed money L/S | `https://www.cftc.gov/files/dea/history/fut_disagg_txt_hist_2006_2016.zip` + `fut_disagg_txt_<YEAR>.zip` | report_date = Tuesday positions |
 | `calendar/calendar_<YEAR>.csv.gz` | ForexFactory economic calendar, every event | `https://www.forexfactory.com/calendar?month=<mon>.<year>` (embedded JSON) | **UTC**, from FF's Unix `dateline` field |
-| `histdata/<pair>/<pair>_<YEAR>.csv.gz` | 1-minute bid OHLC: XAGUSD, EURUSD, USDJPY, USDCHF, GBPUSD, USDCAD, USDSEK | HistData.com free ASCII M1 (`/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/<pair>/<year>`) | **UTC** (converted, see below) |
+| `histdata/<pair>/<pair>_<YEAR>.csv.gz` | 1-minute bid OHLC: XAGUSD, EURUSD, USDJPY, USDCHF, GBPUSD, USDCAD, USDSEK | HistData.com free ASCII M1 (`/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/<pair>/<year>`) | **UTC** (converted with a verified DST rule, see below) |
 | `daily/<SYM>.csv` | Daily OHLCV: SPX (^GSPC), NDX (^NDX), CL_F (CL=F WTI front month), ZN_F (ZN=F 10y T-note futures) | Yahoo Finance chart API `query1.finance.yahoo.com/v8/finance/chart/<sym>?interval=1d` | date = exchange session date (America/New_York) |
 
 ## Important notes
 
-- **HistData time conversion:** HistData timestamps are fixed **EST (UTC-5) with no daylight saving all year**. We added exactly +5 h to every bar to get UTC. Column `timestamp_ms_utc` = bar open time, Unix ms, UTC. HistData volume is always 0.
+- **HistData time conversion (verified, NOT what HistData documents):** HistData says its stamps are fixed EST (UTC-5, no DST). That is wrong, and its convention changed over time:
+  - **2010-2018 files:** raw stamps are **America/New_York local time with US DST** -> localized as New York, converted to UTC.
+  - **2019+ files:** raw stamps are **Europe/Berlin local time minus 6 h** (they follow *European* DST) -> (raw + 6 h) localized as Berlin, converted to UTC.
+  - The switch happened between Nov 2018 and Mar 2019 (outside the few weeks a year when US and EU DST disagree, both rules give identical results, so the exact day does not matter).
+  - Evidence: the Sunday FX open (17:00 New York) in every week where US and EU DST disagree (`_scripts/check_tz_windows.py`), and the 1-minute EURUSD spike at every exact-time US NFP/CPI release 2010-2026 from the ForexFactory calendar (`_scripts/check_tz_events.py`). The first version of this repo used a flat +5 h, which was 1 h late during summer time; fixed by `_scripts/fix_histdata_tz.py` + `fix_histdata_tz2.py`.
+  - Column `timestamp_ms_utc` = bar open time, Unix ms, UTC. HistData volume is always 0.
 - **Calendar times:** `datetime_utc` comes from ForexFactory's absolute Unix `dateline`, so it is independent of the site's display time zone (the site showed Europe/Bucharest for this download). For `time_is_exact = False` rows ("All Day", "Tentative", day-only events) the time part is meaningless; treat only the date as known. `ff_id` is ForexFactory's stable event id (use it to match revisions). `revision` = the revised previous value when FF shows one. 337 events scheduled after the download time were dropped.
 - **Calendar actual values are as they appear on FF today** (i.e. may include later corrections); FF does not keep a point-in-time history of its `actual` column.
 - **FRED SP500** only goes back to 2016-12-01 (S&P licensing on FRED). Use `daily/SPX.csv` for 2010-2016.
