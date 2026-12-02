@@ -1,0 +1,10 @@
+series,description,release,typical_publish_timing,safe_usable_from
+DFII10,10-Year Treasury Inflation-Indexed (real) yield,H.15 Selected Interest Rates (Federal Reserve),"Value for date D posted ~16:15 ET on next business day D+1",D+1 17:00 ET
+DGS10,10-Year Treasury constant maturity yield,H.15 Selected Interest Rates (Federal Reserve),"Value for date D posted ~16:15 ET on D+1",D+1 17:00 ET
+DGS2,2-Year Treasury constant maturity yield,H.15 Selected Interest Rates (Federal Reserve),"Value for date D posted ~16:15 ET on D+1",D+1 17:00 ET
+DGS3MO,3-Month Treasury constant maturity yield,H.15 Selected Interest Rates (Federal Reserve),"Value for date D posted ~16:15 ET on D+1",D+1 17:00 ET
+T10YIE,10-Year breakeven inflation (DGS10 - DFII10),Interest Rate Spreads (derived by FRED from H.15),"Same timing as its H.15 inputs: D+1 afternoon ET",D+1 17:00 ET
+DTWEXBGS,Nominal Broad US Dollar Index,H.10 Foreign Exchange Rates (Federal Reserve),"Weekly: Monday afternoon ET for the prior week's daily values",Monday after the week ends 17:00 ET
+VIXCLS,CBOE VIX close,CBOE Volatility Index (Cboe via FRED),"Close of date D, on FRED next morning",D+1 09:00 ET (VIX close itself is known at D 16:15 ET)
+DCOILWTICO,WTI Cushing spot price,Spot Prices (EIA),"Weekly, usually Wednesday, covering prior days; can lag ~1 week",D+8 (conservative)
+SP500,S&P 500 close,S&P 500 (S&P Dow Jones Indices via FRED),"Close of date D, on FRED next morning; history limited to last ~10 years",D+1 09:00 ET (close known at D 16:00 ET)

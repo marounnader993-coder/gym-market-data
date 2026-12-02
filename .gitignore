@@ -1,0 +1,8 @@
+_scripts/node_modules/
+_scripts/package*.json
+_scripts/ff_raw/
+_scripts/*_log.txt
+_scripts/*_probe.py
+_scripts/gh_search.py
+_scripts/fetch_dukascopy.js
+__pycache__/
