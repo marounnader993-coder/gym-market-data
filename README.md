@@ -243,3 +243,48 @@ All of these are market holidays (Christmas and Good Friday/Easter long weekends
 - `xagusd_2024.csv.gz`: 2024-03-28 20:58:00 -> 2024-03-31 22:00:00 (3 days 01:02:00)
 - `xagusd_2025.csv.gz`: 2025-04-17 20:58:00 -> 2025-04-20 22:00:00 (3 days 01:02:00)
 - `xagusd_2026.csv.gz`: 2026-04-02 20:58:00 -> 2026-04-05 22:00:00 (3 days 01:02:00)
+
+## Tick releases (XAUUSD, Dukascopy raw ticks)
+
+Raw, unedited Dukascopy XAUUSD ticks, one GitHub release per year (too big for the repo itself). Added 2026-12-10 by Claude Code.
+
+- Download: `gh release download ticks-xauusd-<YEAR> --repo marounnader993-coder/gym-market-data` (or the link in the table).
+- Each zip holds `xauusd-tick-<YEAR>-01-01-<YEAR>-12-31.csv` plus `xauusd-tick-<YEAR>-12-31-<YEAR+1>-01-01.csv`: dukascopy-node's `-to` date is exclusive, so Dec 31 was fetched separately (it is empty when Dec 31 fell on a weekend).
+- Columns: `timestamp` (Unix ms, **UTC**), `askPrice`, `bidPrice`, `askVolume`, `bidVolume`.
+- Commands: `npx dukascopy-node@1.52.0 -i xauusd -from <YEAR>-01-01 -to <YEAR>-12-31 -t tick -f csv -v -r 5` and `... -from <YEAR>-12-31 -to <YEAR+1>-01-01 ...`.
+- 2025 and 2026 are the test period (backup only, not for design). 2026 is partial: 2026-01-01 to 2026-12-10 (exclusive); Dukascopy returned HTTP 400 for the current day.
+- Checks per year: rows >= 18M (except partial 2026), no unparseable lines, no crossed quotes (ask < bid), gaps > 3 days listed below.
+
+| Year | Rows | First tick (UTC) | Last tick (UTC) | Bid/ask range | Zip size | Release |
+|---|---|---|---|---|---|---|
+| 2015 | 25,767,375 | 2015-01-01T23:00:08.011Z | 2015-12-31T21:59:53.801Z | 1046.231 - 1307.878 | 141.5 MB | [ticks-xauusd-2015](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2015) |
+| 2016 | 46,200,033 |  | 2016-12-30T21:59:55.838Z |  - 1375.44 | 245.3 MB | [ticks-xauusd-2016](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2016) |
+| 2017 | 45,836,980 |  | 2017-12-29T21:58:58.916Z |  - 1357.719 | 233.7 MB | [ticks-xauusd-2017](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2017) |
+| 2018 | 35,920,345 | 2018-01-01T23:00:00.174Z | 2018-12-31T21:59:48.490Z | 1160.168 - 1366.238 | 196 MB | [ticks-xauusd-2018](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2018) |
+| 2019 | 36,812,859 | 2019-01-01T23:00:07.151Z | 2019-12-31T21:59:57.987Z | 1266.195 - 1557.265 | 191.9 MB | [ticks-xauusd-2019](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2019) |
+| 2020 | 55,827,170 | 2020-01-01T23:00:04.735Z | 2020-12-31T21:59:58.242Z | 1451.148 - 2075.925 | 293.1 MB | [ticks-xauusd-2020](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2020) |
+| 2021 | 53,099,638 | 2021-01-03T23:00:00.413Z | 2021-12-31T21:59:58.279Z | 1670.488 - 1959.632 | 284.1 MB | [ticks-xauusd-2021](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2021) |
+| 2022 | 53,851,664 |  | 2022-12-30T21:58:48.239Z |  - 2070.778 | 302.6 MB | [ticks-xauusd-2022](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2022) |
+| 2023 | 36,428,829 |  | 2023-12-29T21:58:59.074Z |  - 2146.885 | 193.7 MB | [ticks-xauusd-2023](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2023) |
+| 2024 | 56,217,145 | 2024-01-01T23:00:00.312Z | 2024-12-31T21:58:55.257Z | 1984.088 - 2790.315 | 313.5 MB | [ticks-xauusd-2024](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2024) |
+| 2025 | 71,403,972 | 2025-01-01T23:00:00.455Z | 2025-12-31T21:58:59.943Z | 2614.365 - 4551.405 | 394.7 MB | [ticks-xauusd-2025](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2025) |
+| 2026 | 92,040,288 | 2026-01-01T23:00:00.596Z | 2026-12-09T23:59:58.973Z | 3426.405 - 5599.715 | 520.4 MB | [ticks-xauusd-2026](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2026) |
+
+**Gaps > 3 days** (all market holidays: Good Friday/Easter and Christmas; normal weekends are ~2 days and not listed):
+
+- 2015: 2015-04-02T20:59:59.395Z -> 2015-04-05T22:00:01.585Z (3.04 d); 2015-12-24T18:30:00.949Z -> 2015-12-27T23:01:11.385Z (3.19 d)
+- 2016: 2016-03-24T20:59:26.661Z -> 2016-03-27T22:00:00.559Z (3.04 d); 2016-12-23T21:59:58.293Z -> 2016-12-26T23:00:00.301Z (3.04 d)
+- 2017: 2017-04-13T20:59:55.141Z -> 2017-04-16T22:00:00.557Z (3.04 d); 2017-12-22T21:58:58.290Z -> 2017-12-25T23:00:00.495Z (3.04 d)
+- 2018: 2018-03-29T20:58:58.627Z -> 2018-04-01T22:00:03.189Z (3.04 d)
+- 2019: 2019-04-18T20:58:00.773Z -> 2019-04-21T22:00:06.343Z (3.04 d)
+- 2020: 2020-04-09T20:59:59.773Z -> 2020-04-12T22:00:00.311Z (3.04 d); 2020-12-24T18:44:31.208Z -> 2020-12-27T23:00:00.315Z (3.18 d)
+- 2021: 2021-04-01T20:59:58.460Z -> 2021-04-04T22:00:00.328Z (3.04 d); 2021-12-23T21:58:57.932Z -> 2021-12-26T23:00:00.223Z (3.04 d)
+- 2022: 2022-04-14T20:58:59.772Z -> 2022-04-17T22:00:00.244Z (3.04 d); 2022-12-23T21:58:46.377Z -> 2022-12-26T23:00:20.356Z (3.04 d)
+- 2023: 2023-04-06T20:58:57.661Z -> 2023-04-09T22:00:00.143Z (3.04 d); 2023-12-22T21:58:55.205Z -> 2023-12-25T23:00:31.049Z (3.04 d)
+- 2024: 2024-03-28T20:58:59.311Z -> 2024-03-31T22:00:00.448Z (3.04 d)
+- 2025: 2025-04-17T20:58:59.850Z -> 2025-04-20T22:00:02.442Z (3.04 d)
+- 2026: 2026-04-02T20:58:58.311Z -> 2026-04-05T22:00:11.413Z (3.04 d)
+
+### OneRoyal MT5 tick sample
+
+Release [ticks-oneroyal-sample](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-oneroyal-sample): OneRoyal-Server XAUUSD ticks exported from MT5 (Symbols > Ticks > Export), 29,731,529 ticks, 2026.09.10 16:00 to 2026.12.10 16:58 **MT5 server time (not UTC)**. Tab-separated `<DATE> <TIME> <BID> <ASK> <LAST> <VOLUME> <FLAGS>`; an empty bid/ask means unchanged (flags: 2 = bid changed, 4 = ask changed, 6 = both). For comparing the broker feed with Dukascopy only.
