@@ -258,14 +258,14 @@ Raw, unedited Dukascopy XAUUSD ticks, one GitHub release per year (too big for t
 | Year | Rows | First tick (UTC) | Last tick (UTC) | Bid/ask range | Zip size | Release |
 |---|---|---|---|---|---|---|
 | 2015 | 25,767,375 | 2015-01-01T23:00:08.011Z | 2015-12-31T21:59:53.801Z | 1046.231 - 1307.878 | 141.5 MB | [ticks-xauusd-2015](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2015) |
-| 2016 | 46,200,033 |  | 2016-12-30T21:59:55.838Z |  - 1375.44 | 245.3 MB | [ticks-xauusd-2016](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2016) |
-| 2017 | 45,836,980 |  | 2017-12-29T21:58:58.916Z |  - 1357.719 | 233.7 MB | [ticks-xauusd-2017](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2017) |
+| 2016 | 46,200,033 | 2016-01-03T23:00:03.541Z | 2016-12-30T21:59:55.838Z | 1061.729 - 1375.44 | 245.3 MB | [ticks-xauusd-2016](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2016) |
+| 2017 | 45,836,980 | 2017-01-02T23:00:00.399Z | 2017-12-29T21:58:58.916Z | 1146.039 - 1357.719 | 233.7 MB | [ticks-xauusd-2017](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2017) |
 | 2018 | 35,920,345 | 2018-01-01T23:00:00.174Z | 2018-12-31T21:59:48.490Z | 1160.168 - 1366.238 | 196 MB | [ticks-xauusd-2018](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2018) |
 | 2019 | 36,812,859 | 2019-01-01T23:00:07.151Z | 2019-12-31T21:59:57.987Z | 1266.195 - 1557.265 | 191.9 MB | [ticks-xauusd-2019](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2019) |
 | 2020 | 55,827,170 | 2020-01-01T23:00:04.735Z | 2020-12-31T21:59:58.242Z | 1451.148 - 2075.925 | 293.1 MB | [ticks-xauusd-2020](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2020) |
 | 2021 | 53,099,638 | 2021-01-03T23:00:00.413Z | 2021-12-31T21:59:58.279Z | 1670.488 - 1959.632 | 284.1 MB | [ticks-xauusd-2021](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2021) |
-| 2022 | 53,851,664 |  | 2022-12-30T21:58:48.239Z |  - 2070.778 | 302.6 MB | [ticks-xauusd-2022](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2022) |
-| 2023 | 36,428,829 |  | 2023-12-29T21:58:59.074Z |  - 2146.885 | 193.7 MB | [ticks-xauusd-2023](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2023) |
+| 2022 | 53,851,664 | 2022-01-02T23:00:00.245Z | 2022-12-30T21:58:48.239Z | 1614.71 - 2070.778 | 302.6 MB | [ticks-xauusd-2022](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2022) |
+| 2023 | 36,428,829 | 2023-01-02T23:00:04.270Z | 2023-12-29T21:58:59.074Z | 1804.594 - 2146.885 | 193.7 MB | [ticks-xauusd-2023](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2023) |
 | 2024 | 56,217,145 | 2024-01-01T23:00:00.312Z | 2024-12-31T21:58:55.257Z | 1984.088 - 2790.315 | 313.5 MB | [ticks-xauusd-2024](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2024) |
 | 2025 | 71,403,972 | 2025-01-01T23:00:00.455Z | 2025-12-31T21:58:59.943Z | 2614.365 - 4551.405 | 394.7 MB | [ticks-xauusd-2025](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2025) |
 | 2026 | 92,040,288 | 2026-01-01T23:00:00.596Z | 2026-12-09T23:59:58.973Z | 3426.405 - 5599.715 | 520.4 MB | [ticks-xauusd-2026](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2026) |
