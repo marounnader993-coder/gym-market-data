@@ -249,7 +249,8 @@ All of these are market holidays (Christmas and Good Friday/Easter long weekends
 Raw, unedited Dukascopy XAUUSD ticks, one GitHub release per year (too big for the repo itself). Added 2026-12-10 by Claude Code.
 
 - Download: `gh release download ticks-xauusd-<YEAR> --repo marounnader993-coder/gym-market-data` (or the link in the table).
-- Each zip holds `xauusd-tick-<YEAR>-01-01-<YEAR>-12-31.csv` plus `xauusd-tick-<YEAR>-12-31-<YEAR+1>-01-01.csv`: dukascopy-node's `-to` date is exclusive, so Dec 31 was fetched separately (it is empty when Dec 31 fell on a weekend).
+- 2013 and 2014 (added 2026-12-11): each zip holds ONE CSV, `xauusd-tick-<YEAR>-01-01-<YEAR+1>-01-01.csv`, from `npx dukascopy-node@1.52.0 -i xauusd -from <YEAR>-01-01 -to <YEAR+1>-01-01 -t tick -f csv -v -r 5` (covers all of Dec 31). Same checks as below, plus timestamps in order. 2005-2012 were not downloaded.
+- 2015-2026: each zip holds `xauusd-tick-<YEAR>-01-01-<YEAR>-12-31.csv` plus `xauusd-tick-<YEAR>-12-31-<YEAR+1>-01-01.csv`: dukascopy-node's `-to` date is exclusive, so Dec 31 was fetched separately (it is empty when Dec 31 fell on a weekend).
 - Columns: `timestamp` (Unix ms, **UTC**), `askPrice`, `bidPrice`, `askVolume`, `bidVolume`.
 - Commands: `npx dukascopy-node@1.52.0 -i xauusd -from <YEAR>-01-01 -to <YEAR>-12-31 -t tick -f csv -v -r 5` and `... -from <YEAR>-12-31 -to <YEAR+1>-01-01 ...`.
 - 2025 and 2026 are the test period (backup only, not for design). 2026 is partial: 2026-01-01 to 2026-12-10 (exclusive); Dukascopy returned HTTP 400 for the current day.
@@ -257,6 +258,8 @@ Raw, unedited Dukascopy XAUUSD ticks, one GitHub release per year (too big for t
 
 | Year | Rows | First tick (UTC) | Last tick (UTC) | Bid/ask range | Zip size | Release |
 |---|---|---|---|---|---|---|
+| 2013 | 23,461,295 | 2013-01-01T23:00:03.408Z | 2013-12-31T21:59:57.613Z | 1180.274 - 1696.398 | 170.0 MB | [ticks-xauusd-2013](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2013) |
+| 2014 | 21,561,539 | 2014-01-01T23:00:02.064Z | 2014-12-31T21:59:47.916Z | 1131.549 - 1389.648 | 151.8 MB | [ticks-xauusd-2014](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2014) |
 | 2015 | 25,767,375 | 2015-01-01T23:00:08.011Z | 2015-12-31T21:59:53.801Z | 1046.231 - 1307.878 | 141.5 MB | [ticks-xauusd-2015](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2015) |
 | 2016 | 46,200,033 | 2016-01-03T23:00:03.541Z | 2016-12-30T21:59:55.838Z | 1061.729 - 1375.44 | 245.3 MB | [ticks-xauusd-2016](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2016) |
 | 2017 | 45,836,980 | 2017-01-02T23:00:00.399Z | 2017-12-29T21:58:58.916Z | 1146.039 - 1357.719 | 233.7 MB | [ticks-xauusd-2017](https://github.com/marounnader993-coder/gym-market-data/releases/tag/ticks-xauusd-2017) |
@@ -272,6 +275,8 @@ Raw, unedited Dukascopy XAUUSD ticks, one GitHub release per year (too big for t
 
 **Gaps > 3 days** (all market holidays: Good Friday/Easter and Christmas; normal weekends are ~2 days and not listed):
 
+- 2013: 2013-03-28T20:59:50.776Z -> 2013-03-31T22:00:04.921Z (3.04 d)
+- 2014: 2014-04-17T20:59:59.217Z -> 2014-04-20T22:00:00.376Z (3.04 d)
 - 2015: 2015-04-02T20:59:59.395Z -> 2015-04-05T22:00:01.585Z (3.04 d); 2015-12-24T18:30:00.949Z -> 2015-12-27T23:01:11.385Z (3.19 d)
 - 2016: 2016-03-24T20:59:26.661Z -> 2016-03-27T22:00:00.559Z (3.04 d); 2016-12-23T21:59:58.293Z -> 2016-12-26T23:00:00.301Z (3.04 d)
 - 2017: 2017-04-13T20:59:55.141Z -> 2017-04-16T22:00:00.557Z (3.04 d); 2017-12-22T21:58:58.290Z -> 2017-12-25T23:00:00.495Z (3.04 d)
